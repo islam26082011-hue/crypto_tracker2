@@ -1,9 +1,9 @@
 import fetchPrices from "./fetch_prices.js";
-const data = await fetchPrices();
+
 
 function renderCryptoList(cryptoList) {
-    const container = document.createElement("div");
-    container.className = "crypto_container";
+    const container = document.getElementsByClassName("crypto_container")[0];
+    container.innerHTML = "";
     cryptoList.forEach(crypto => {
         const cryptoItem = document.createElement("div");
         const name = document.createElement("h3");
@@ -18,4 +18,5 @@ function renderCryptoList(cryptoList) {
     document.body.appendChild(container);
 }
 
-renderCryptoList(data);
+
+export default renderCryptoList;
